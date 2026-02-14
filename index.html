@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Ahmed ❤️ Sumaira</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#ff416c,#ff4b2b);
+  text-align:center;
+  color:white;
+  overflow:hidden;
+}
+
+.container{
+  margin-top:120px;
+  padding:20px;
+}
+
+h1{
+  font-size:40px;
+}
+
+h2{
+  font-weight:normal;
+}
+
+button{
+  padding:12px 25px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  margin:15px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+#yesBtn{
+  background:white;
+  color:#ff416c;
+}
+
+#yesBtn:hover{
+  transform:scale(1.1);
+}
+
+#noBtn{
+  background:black;
+  color:white;
+  position:relative;
+}
+
+.heart{
+  position:absolute;
+  font-size:20px;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-900px);opacity:0;}
+}
+
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4e4a4db2f4.mp3?filename=romantic-ambient-110997.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h1>Sumaira ❤️</h1>
+  <h2>You are the most beautiful part of my life 💖</h2>
+  <h2>Ahmed loves you more than words can explain 💕</h2>
+  <h1>Will you be my Valentine? ❤️🌹</h1>
+
+  <button id="yesBtn">Yes 💖</button>
+  <button id="noBtn">No 🙈</button>
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+
+// YES BUTTON
+document.getElementById("yesBtn").onclick=function(){
+  document.body.innerHTML+=`
+  <div style="margin-top:50px;">
+  <h1>🎉 SHE SAID YES! 🎉</h1>
+  <h2>Ahmed & Sumaira Forever ❤️</h2>
+  <h3>This is the beginning of our beautiful love story 💍✨</h3>
+  </div>`;
+  startFireworks();
+};
+
+// NO BUTTON MOVES AWAY (DESKTOP + MOBILE)
+const noBtn = document.getElementById("noBtn");
+function moveNoBtn(){
+  noBtn.style.position="absolute";
+  let x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+  let y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNoBtn);  // Desktop hover
+noBtn.addEventListener("touchstart", moveNoBtn);  // Mobile tap
+
+// FLOATING HEARTS
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*window.innerWidth+"px";
+  heart.style.bottom="0px";
+  document.body.appendChild(heart);
+  setTimeout(()=>{heart.remove();},6000);
+}
+setInterval(createHeart,500);
+
+// FIREWORKS
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+
+function startFireworks(){
+  setInterval(()=>{
+    for(let i=0;i<100;i++){
+      particles.push({
+        x:canvas.width/2,
+        y:canvas.height/2,
+        dx:(Math.random()-0.5)*6,
+        dy:(Math.random()-0.5)*6,
+        life:100
+      });
+    }
+  },800);
+  animate();
+}
+
+function animate(){
+  requestAnimationFrame(animate);
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach((p,i)=>{
+    p.x+=p.dx;
+    p.y+=p.dy;
+    p.life--;
+    ctx.fillStyle="white";
+    ctx.fillRect(p.x,p.y,3,3);
+    if(p.life<=0)particles.splice(i,1);
+  });
+}
+
+</script>
+
+</body>
+</html>
